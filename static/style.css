@@ -1,0 +1,158 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background-color: #e4e7eb;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    color: #2f3640;
+}
+
+.container {
+    background: #f8faf9;
+    width: 100%;
+    max-width: 600px;
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+    text-align: center;
+    color: #2e7d32;
+    margin-bottom: 22px;
+    font-size: 26px;
+}
+
+.form-tarefa {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.form-tarefa input {
+    flex: 1;
+    padding: 11px;
+    background-color: #ffffff;
+    border: 1px solid #b0bec5;
+    border-radius: 6px;
+    color: #333;
+}
+
+.form-tarefa input:focus,
+.form-tarefa select:focus {
+    outline: none;
+    border-color: #66bb6a;
+}
+
+.form-tarefa select {
+    padding: 11px 12px;
+    background-color: #eceff1;
+    border: 1px solid #b0bec5;
+    border-radius: 6px;
+    color: #37474f;
+    cursor: pointer;
+}
+
+.form-tarefa button {
+    padding: 11px 18px;
+    background-color: #66bb6a;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.form-tarefa button:hover {
+    background-color: #4caf50;
+}
+
+.lista-tarefas {
+    list-style: none;
+}
+
+.item-tarefa {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 14px;
+    margin-bottom: 8px;
+    background-color: #eceef1;
+    border-left: 4px solid #81c784;
+    border-radius: 6px;
+}
+
+.item-tarefa.concluida {
+    background-color: #e0e0e0;
+    border-left-color: #9e9e9e;
+    opacity: 0.75;
+}
+
+.item-tarefa.concluida .titulo {
+    text-decoration: line-through;
+    color: #757575;
+}
+
+.badge {
+    padding: 4px 9px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+.badge.baixa {
+    background-color: #c8e6c9;
+    color: #2e7d32;
+}
+
+.badge.média {
+    background-color: #cfd8dc;
+    color: #37474f;
+}
+
+.badge.alta {
+    background-color: #a5d6a7;
+    color: #1b5e20;
+    border: 1px solid #66bb6a;
+}
+
+.acoes a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 5px;
+    margin-left: 5px;
+    transition: opacity 0.2s;
+}
+
+.acoes a:hover {
+    opacity: 0.85;
+}
+
+.btn-concluir {
+    background-color: #81c784;
+    color: #1b5e20;
+}
+
+.btn-remover {
+    background-color: #b0bec5;
+    color: #263238;
+}
+
+.vazio {
+    text-align: center;
+    color: #607d8b;
+    padding: 20px;
+    background-color: #eceff1;
+    border-radius: 6px;
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerenciador de Tarefas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Minhas Tarefas</h1>
+
+        <form action="/adicionar" method="POST" class="form-tarefa">
+            <input type="text" name="titulo" placeholder="Digite uma nova tarefa..." required>
+            
+            <select name="prioridade">
+                <option value="Baixa">Baixa</option>
+                <option value="Média" selected>Média</option>
+                <option value="Alta">Alta</option>
+            </select>
+
+            <button type="submit">Adicionar</button>
+        </form>
+
+        <ul class="lista-tarefas">
+            {% for tarefa in tarefas %}
+                <li class="item-tarefa {{ 'concluida' if tarefa.concluida else '' }}">
+                    <div class="info">
+                        <span class="badge {{ tarefa.prioridade.lower() }}">{{ tarefa.prioridade }}</span>
+                        <span class="titulo">{{ tarefa.titulo }}</span>
+                    </div>
+
+                    <div class="acoes">
+                        {% if not tarefa.concluida %}
+                            <a href="/concluir/{{ tarefa.id }}" class="btn-concluir">Concluir</a>
+                        {% endif %}
+                        <a href="/remover/{{ tarefa.id }}" class="btn-remover">Remover</a>
+                    </div>
+                </li>
+            {% else %}
+                <li class="vazio">Nenhuma tarefa cadastrada ainda.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
