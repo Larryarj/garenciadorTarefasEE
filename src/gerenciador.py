@@ -21,7 +21,6 @@ class gerenciadorTarefas:
             atual = atual.proximo
         return tarefas
 
-
     def remover_tarefa(self, id: int):
         removido = self.lista.remover_por_id(id)
         if removido == None:
