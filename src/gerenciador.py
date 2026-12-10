@@ -14,11 +14,13 @@ class gerenciadorTarefas:
         return f"Tarefa adicionada: {titulo}"
 
     def listartarefas(self):
-        tarefas = self.lista.listar_todos()
-        if tarefas != None:
-            return tarefas
-        else:
-            return "Lista vazia"
+        tarefas = []
+        atual = self.lista.head
+        while atual is not None:
+            tarefas.append(atual)
+            atual = atual.proximo
+        return tarefas
+
 
     def remover_tarefa(self, id: int):
         removido = self.lista.remover_por_id(id)
