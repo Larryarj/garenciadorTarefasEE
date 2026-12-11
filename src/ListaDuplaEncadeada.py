@@ -90,20 +90,33 @@ class ListaDuplamenteEncadeada:
         self.tamanho -= 1 #1
         return alvo #1
 
+    # def listar_todos(self): #O(n)
+
+    #     if self.head == None: #1
+    #         return None #1
+
+    #     elementos = ["None"] #1
+    #     aux = self.head #1
+    #     while aux != None: # O(n)
+    #         if aux.concluida == False: #1
+    #             tupla = str((aux.id,aux.titulo)) #1
+    #             elementos.append(tupla) #1
+    #         aux = aux.proximo #1
+    #     elementos.append("None") #1
+    #     return (" <- -> ".join(elementos)) #1
+
+
     def listar_todos(self): #O(n)
 
         if self.head == None: #1
             return None #1
 
-        elementos = ["None"] #1
+        elementos = [] #1
         aux = self.head #1
         while aux != None: # O(n)
-            if aux.concluida == False: #1
-                tupla = str((aux.id,aux.titulo)) #1
-                elementos.append(tupla) #1
             aux = aux.proximo #1
-        elementos.append("None") #1
-        return (" <- -> ".join(elementos)) #1
+        return elementos
+
 
     def mover_para_cima(self, tarefa_id: int): #O(n/2)
         # Verifica se a lista está vazia
