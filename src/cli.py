@@ -12,12 +12,13 @@ def exibir_menu() -> None:
     print("0. Sair")
 
 
-def ler_inteiro(mensagem: str) -> int:
+def ler_inteiro(mensagem: str):
     while True:
         try:
             return int(input(mensagem).strip())
         except ValueError:
             print("Entrada inválida. Digite um número inteiro.")
+
 
 def main():
     gerenciador = gerenciadorTarefas()
@@ -58,5 +59,4 @@ def main():
         else:
             print("Opção inválida. Tente novamente.")
 
-if __name__ == "__main__":
-    main()
+main()
