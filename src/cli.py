@@ -1,7 +1,7 @@
 from src.gerenciador import gerenciadorTarefas
 
 
-def exibir_menu() -> None:
+def exibir_menu():
     print("\n=== GERENCIADOR DE TAREFAS (LISTA DUPLAMENTE ENCADEADA) ===")
     print("1. Adicionar tarefa")
     print("2. Remover tarefa")

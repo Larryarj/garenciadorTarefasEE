@@ -155,4 +155,4 @@ class ListaDuplamenteEncadeada:
         anterior.proximo = depois_do_atual #1
 
         return True, f"Tarefa #{tarefa_id} movida uma posição para cima." #1
-    
+
