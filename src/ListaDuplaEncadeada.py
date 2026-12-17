@@ -79,16 +79,16 @@ class ListaDuplamenteEncadeada:
             return removido #1
 
         # Caso 4: buscar e remover no meio
-        alvo = self.busca(id_tarefa) # n/2
-        if alvo == None: #1
+        aux = self.busca(id_tarefa) # n/2
+        if aux == None: #1
             return None #1
 
-        alvo.anterior.proximo = alvo.proximo #1
-        alvo.proximo.anterior = alvo.anterior #1
-        alvo.anterior = None #1
-        alvo.proximo = None #1
+        aux.anterior.proximo = aux.proximo #1
+        aux.proximo.anterior = aux.anterior #1
+        aux.anterior = None #1
+        aux.proximo = None #1
         self.tamanho -= 1 #1
-        return alvo #1
+        return aux #1
 
     def listar_todos(self): #O(n)
 
