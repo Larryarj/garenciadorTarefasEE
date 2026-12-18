@@ -41,8 +41,8 @@ class gerenciadorTarefas:
         tarefa.concluida = True
         return f"Tarefa #{tarefa.id ,tarefa.titulo} marcada como concluída."
 
-    def priorizarTarefa(self, id):
-        sucesso, mensagem = self.lista.mover_para_cima(id)
+    def alterarPrioridade(self, id, nova_proridade):
+        sucesso, mensagem = self.lista.alterar_prioridade(id,nova_proridade)
         if sucesso:
             return (mensagem)
         else:

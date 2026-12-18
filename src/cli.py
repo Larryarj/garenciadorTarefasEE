@@ -8,7 +8,7 @@ def exibir_menu():
     print("3. Buscar tarefa por ID")
     print("4. Listar todas as tarefas")
     print("5. Marcar tarefa como concluída")
-    print("6. Mover tarefa uma posição para cima")
+    print("6. Alterar prioridade da tarefa")
     print("0. Sair")
 
 
@@ -49,8 +49,9 @@ def main():
             print(gerenciador.concluirTarefa(tarefa_id))
 
         elif opcao == "6":
-            tarefa_id = ler_inteiro("ID da tarefa para subir uma posição: ")
-            print(gerenciador.priorizarTarefa(tarefa_id))
+            tarefa_id = ler_inteiro("ID da tarefa para alterar a prioridade: ")
+            nova_prioridade = input("Nova prioridade (Baixa/Média/Alta): ")
+            print(gerenciador.alterarPrioridade(tarefa_id, nova_prioridade))
 
         elif opcao == "0":
             print("Encerrando o sistema.")
