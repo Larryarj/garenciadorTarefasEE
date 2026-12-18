@@ -10,46 +10,46 @@ class ListaDuplamenteEncadeada:
 
     def inserir_no_fim(self, novo_no): #O(1)
 
-        if self.head == None: # 1
+        if self.head == None: # 1  se a cabeça está vazia
             self.head = novo_no  # 1
             self.tail = novo_no # 1
             self.tamanho += 1 # 1
 
-        else:
+        else:   # Adicionar no final
             novo_no.anterior = self.tail #1
             self.tail.proximo = novo_no #1
             self.tail = novo_no #1
             self.tamanho += 1 #1
             return True #1 
 
-    def busca(self, id_tarefa: int):  #O (n/2)
-        if self.head == None: #1
+    def busca(self, id_tarefa: int):  #O (n/2) 
+        if self.head == None: #1 se a cabeça está vazia
             return None #1
 
-        if self.head.id == id_tarefa: #1
+        if self.head.id == id_tarefa: #1 se o elemento está na cabeça
             return self.head #1
 
-        elif self.tail.id == id_tarefa: #1
+        elif self.tail.id == id_tarefa: #1 se o elemento está na calda
             return self.tail #1
 
         auxhead = self.head.proximo #1
         auxtail = self.tail.anterior #1
-        while auxhead != None and auxtail != None: # O(n/2)
-            if auxhead.id == id_tarefa: #1
+        while auxhead != None and auxtail != None: # O(n/2) percorrer a lista com dois ponteiros
+            if auxhead.id == id_tarefa: #1 se o elemento está no auxhead
                 return auxhead #1
-            if auxtail.id == id_tarefa: #1
+            if auxtail.id == id_tarefa: #1 se o elemento está no auxtail
                 return auxtail #1
 
-            if auxhead == auxtail or auxhead.proximo == auxtail: #1
+            if auxhead == auxtail or auxhead.proximo == auxtail: #1 se os auxiliares se passaram
                 return None #1
 
-            auxhead = auxhead.proximo #1
-            auxtail = auxtail.anterior #1
+            auxhead = auxhead.proximo #1  anda pra frente
+            auxtail = auxtail.anterior #1  anda pra trás
 
         return None #1
 
     def remover_por_id(self, id_tarefa: int): # O(n/2)
-        if self.head == None: #1
+        if self.head == None: #1 se a cabeça está vazia
             return None #1
 
         # Caso 1: único elemento na lista
