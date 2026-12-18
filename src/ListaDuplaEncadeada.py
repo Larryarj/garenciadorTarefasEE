@@ -108,7 +108,7 @@ class ListaDuplamenteEncadeada:
         return (" <- -> ".join(elementos)) #1
 
 
-    def alterar_prioridade(self, tarefa_id: int, nova_prioridade: str): # O(n)
+    def alterar_prioridade(self, tarefa_id: int, nova_prioridade: str): # n/2
         # Verifica se a lista está vazia
         if self.head == None: # 1
             return False, "A lista está vazia." # 1
